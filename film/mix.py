@@ -168,7 +168,7 @@ for s in T['shots']:
         add('fx',flt(noise(1.4),[300,900],'band')*np.sin(np.pi*tt(1.4)/1.4),t,.15);shout('aww',t+1.25,22,.25,.15);spark(t+1.0,.07,8)
     else:
         fall(t+.02,.42);slam(t+.45,1.05);pyro(t+.45,.8);roar(t+.5,.75,10);add('mus',crash(),t+.45,.22,0,.3)
-        cut=ln-.1 if i=='dad' else sa-.12 if i in('nick','mom','lindsay') else 1e9;x=t;k=0
+        cut=ln-.1 if i=='dad' else sa-.12 if i in('nick','mom','lindsay','taylor') else 1e9;x=t;k=0
         while x<t+d-.05:
             if x<cut-.2:bar(x,k+(bi*4)%16,2 if k%4!=3 else 1,key)
             x+=1;k+=1
@@ -198,7 +198,9 @@ for s in T['shots']:
         h0=sa+s['sd']+.1;bm=h0+1.55;whoosh(sa-.1,.3);q=tt(1.55);add('fx',np.tanh(2*np.sin(2*np.pi*np.cumsum(260*2**(2.2*q/1.55)*(1+.05*np.sin(2*np.pi*15*q)))/SR))*(q/1.55)**1.3,h0,.2,-.2,.15);add('fx',flt(noise(1.55),[3000,9000],'band')*(q/1.55)**2,h0,.3,0,.1);[add('mus',taiko(80+j*4),h0+j*.13,.12+.03*j,0,.2) for j in range(12)];char('lh',h0+.15,.8,-.2)
         slam(bm,1.3);pyro(bm,1);splash(bm,.25);char('lb',bm+.08,1.05,-.1);shout('ohh',bm+.3,24,.2,.15);[pop(bm+.1+j*.3,420+j*70,.22,rng.uniform(-.7,.7)) for j in range(9)];shout('laugh',bm+1.5,14,.4,.1)
     if i=='bryn':splash(ln+.25,.8);splash(sa+.35,1);whoosh(sa,.5,.7)
-    if i=='taylor':spark(ln+1.6,.09,12,82);[pop(ln+1.5+j*.12,600+30*j,.13,rng.uniform(-.7,.7)) for j in range(9)];shout('aww',ln+2.0,10,.2,.07);shout('laugh',sa+.5,6,.2,.07)
+    if i=='taylor':
+        spark(ln+1.6,.09,12,82);[pop(ln+1.5+j*.12,600+30*j,.13,rng.uniform(-.7,.7)) for j in range(9)];shout('aww',ln+2.0,10,.2,.07);h0=sa+s['sd']+.15;bm=h0+s['tad']+.3;[pop(h0-.35+j*.09,900+(j%2)*400,.2,.3) for j in range(4)]
+        char('ta',h0+.05,1.1,-.2);thud(h0+.02,.4,-.2,200);whoosh(bm-.22,.9,.3,-.6,.5);slam(bm,1.2);q=tt(1.1);add('fx',sum(np.sin(2*np.pi*f*q)*np.exp(-q/d) for f,d in[(311,.3),(523,.22),(877,.16),(1390,.1),(2210,.06)])*.5,bm,.6,.15,.35);boing(bm+.12,1.3,.3);shout('ohh',bm+.08,26,.1,.17);char('oo',bm+.95,1.05,-.2);shout('laugh',bm+1.9,14,.3,.09);roar(bm+.35,.6,10);spark(bm+.3,.09,8);ding(bm+.4,2)
     if i=='cass':[spark(ln+.1+j*.3,.09,7,84+j*2) for j in range(3)];ding(ln+.5,1);spark(sa,.15,12,88);roar(sa+.2,.7,10)
     if i=='mom':[thud(ln+.5+j*.2,.4,(-.6,.6,0,-.3,.4,.1,.7,-.7)[j%8],85+8*(j%4)) for j in range(11)];shout('laugh',sa+s['sd']-.1,9,.2,.1)
     if i=='brummel':[boing(sa+.12+j*.42,(1,1.12,1.26,1.42,1.6)[j],.36) for j in range(5)];q=tt(1.2);add('fx',flt(noise(1.2),[2500,7000],'band')*np.sin(np.pi*q/1.2)*.5,ln,.1);shout('laugh',sa+1.7,9,.2,.1)
