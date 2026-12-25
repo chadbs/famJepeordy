@@ -90,7 +90,7 @@ function draw() {
     h = `<div class="msg big">${n ? n + (n === 1 ? ' player' : ' players') + ' ready' : 'Waiting for players'}<small>Players scan the TV QR or go to <b>${esc(cleanUrl(S.url))}</b></small></div>${teamRosters}<div class="seg">${B('mode', S.families.map(x => esc(x.name.replace(/^The /, ''))).join(' vs. '), S.mode === 'teams' ? 'on' : '', 'data-mode="teams"')}${B('mode', 'Every player solo', S.mode === 'solo' ? 'on' : '', 'data-mode="solo"')}</div>`;
     a = `${B('intro', S.players.length ? 'Start Show (with Intro)' : 'Waiting for a player…', 'pri', S.players.length ? '' : 'disabled')}${S.players.length ? B('startDirect', 'Skip Intro → Round 1', 'sec') : ''}`;
   }
-  if (p === 'intro') { h = '<div class="msg">The intro is playing on the TV!<small>Takes a little over a minute with everyone’s entrance.</small></div>'; a = B('skipIntro', 'Skip Intro → Round 1', 'sec'); }
+  if (p === 'intro') { h = '<div class="msg">The intro is playing on the TV!<small>It runs about two minutes.</small></div>'; a = B('skipIntro', 'Skip Intro → Round 1', 'sec'); }
   if (p === 'round') { h = `<div class="msg">Read the categories aloud<small>${S.board.map(x => esc(x.icon + ' ' + x.name)).join('<br>')}</small></div>`; a = B('board', 'Show the Board'); }
   if (p === 'board') {
     if (!S.left) { h = '<div class="msg">Board cleared!</div>'; a = next(); }

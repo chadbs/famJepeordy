@@ -73,8 +73,8 @@ const clamp = (n, u) => Math.max(0, Math.min(maxWager(u), Math.round(+n) || 0));
 function snapshot() { undo.push(JSON.stringify(G)); if (undo.length > 40) undo.shift(); }
 const HOST = {
   mode(m) { if (G.phase === 'lobby') G.mode = m.mode === 'teams' ? 'teams' : 'solo'; },
-  intro() { if (G.phase !== 'lobby') return; const keep = G.mode; G = fresh(keep); dealDoubles(); undo = []; go('intro'); },
-  startDirect() { if (G.phase !== 'lobby') return; const keep = G.mode; G = fresh(keep); dealDoubles(); undo = []; go('round'); },
+  intro() { if (G.phase !== 'lobby') return; const keep = G.mode, mu = G.muted; G = fresh(keep); G.muted = mu; dealDoubles(); undo = []; go('intro'); },
+  startDirect() { if (G.phase !== 'lobby') return; const keep = G.mode, mu = G.muted; G = fresh(keep); G.muted = mu; dealDoubles(); undo = []; go('round'); },
   skipIntro() { if (G.phase === 'intro') go('round'); },
   qr(m) { G.showQR = m.on !== undefined ? !!m.on : !G.showQR; },
   mute(m) { G.muted = m.on !== undefined ? !!m.on : !G.muted; },
@@ -128,7 +128,7 @@ const HOST = {
   team(m) { const p = P(m.pid); if (p && cfg.teams[m.team]) p.team = +m.team; },
   kick(m) { const p = P(m.pid); if (!p) return; players = players.filter(x => x !== p); if (G.control === p.id) G.control = null; if (G.buzz === p.id) HOST.reveal(); for (const c of wss.clients) if (c.pid === p.id) { c.pid = null; c.send('{"t":"out"}'); } },
   undo() { const s = undo.pop(); if (!s) return; const seq = G.seq; G = JSON.parse(s); G.seq = seq + 1; if (G.dur) G.deadline = Date.now() + G.dur; buzzes = []; clearTimeout(buzzTimer); buzzTimer = null; G.undone = G.seq; arm(); },
-  restart() { G = fresh(G.mode); undo = []; go('lobby'); },
+  restart() { const mu = G.muted; G = fresh(G.mode); G.muted = mu; undo = []; go('lobby'); },
   fx(m) { cast('tv', { t: 'fx', k: String(m.k) }); return true; },
 };
 
@@ -175,6 +175,11 @@ const server = http.createServer((q, r) => {
   if (u.startsWith('/photo/')) { const p = players.find(x => x.id === u.slice(7)); if (!p || !p.pic) { r.writeHead(404).end(); return; } r.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'max-age=86400' }); r.end(Buffer.from(p.pic, 'base64')); return; }
   const base = u.startsWith('/img/') ? IMG : PUB, f = path.resolve(base, '.' + path.posix.normalize(u.startsWith('/img/') ? u.slice(4) : '/' + (PAGES[u] || u.slice(1))));
   if (!f.startsWith(base + path.sep)) { r.writeHead(403).end(); return; }
+  if (f.endsWith('.mp4')) return fs.stat(f, (e, st) => { // stream video in pieces so it starts fast and never loads whole
+    if (e) { r.writeHead(404).end(); return; }
+    const m = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ''), s = m ? +m[1] : 0, n = m && m[2] ? Math.min(+m[2], st.size - 1) : st.size - 1; if (s > n) { r.writeHead(416, { 'content-range': `bytes */${st.size}` }).end(); return; }
+    r.writeHead(m ? 206 : 200, { 'content-type': 'video/mp4', 'accept-ranges': 'bytes', 'cache-control': 'no-cache', 'content-length': n - s + 1, ...(m ? { 'content-range': `bytes ${s}-${n}/${st.size}` } : {}) }); const fsr = fs.createReadStream(f, { start: s, end: n }); fsr.on('error', () => r.destroy()); r.on('close', () => fsr.destroy()); fsr.pipe(r);
+  });
   fs.readFile(f, (e, b) => {
     if (e) { r.writeHead(404, { 'content-type': 'text/plain' }).end('Not found'); return; }
     const h = { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-cache', 'accept-ranges': 'bytes' }, m = /bytes=(\d+)-(\d*)/.exec(q.headers.range || '');
