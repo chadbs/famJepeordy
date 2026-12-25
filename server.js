@@ -14,7 +14,7 @@ let players = []; // {id, token, name, cast, team, photo, on}
 let G = fresh(), undo = [], timer = null, buzzes = [], buzzTimer = null, publicURL = null;
 function fresh(mode = cfg.settings.mode === 'teams' ? 'teams' : 'solo') {
   return { phase: 'lobby', mode, round: 0, used: {}, cur: null, tried: [], buzz: null, control: null, wager: 0, isDouble: false,
-    doubles: [], scores: {}, seq: 1, deadline: 0, dur: 0, final: null, last: null, timeUp: false, showQR: false, muted: false };
+    doubles: [], scores: {}, seq: 1, deadline: 0, dur: 0, final: null, last: null, timeUp: false, showQR: false, muted: false, introPaused: false, introReturn: null };
 }
 const unitOf = p => p ? (G.mode === 'teams' ? 't' + p.team : p.id) : null;
 const P = id => players.find(p => p.id === id);
@@ -75,7 +75,10 @@ const HOST = {
   mode(m) { if (G.phase === 'lobby') G.mode = m.mode === 'teams' ? 'teams' : 'solo'; },
   intro() { if (G.phase !== 'lobby') return; const keep = G.mode, mu = G.muted; G = fresh(keep); G.muted = mu; dealDoubles(); undo = []; go('intro'); },
   startDirect() { if (G.phase !== 'lobby') return; const keep = G.mode, mu = G.muted; G = fresh(keep); G.muted = mu; dealDoubles(); undo = []; go('round'); },
-  skipIntro() { if (G.phase === 'intro') go('round'); },
+  skipIntro() { if (G.phase === 'intro') { const back = G.introReturn || 'round'; G.introReturn = null; G.introPaused = false; go(back); } },
+  restartIntro() { if (G.phase === 'intro') { G.introPaused = false; G.seq++; } },
+  pauseIntro(m) { if (G.phase === 'intro') G.introPaused = m.on !== undefined ? !!m.on : !G.introPaused; },
+  replayIntro() { if (['round', 'board', 'reveal', 'winner'].includes(G.phase)) { G.introReturn = G.phase; G.introPaused = false; go('intro'); } },
   qr(m) { G.showQR = m.on !== undefined ? !!m.on : !G.showQR; },
   mute(m) { G.muted = m.on !== undefined ? !!m.on : !G.muted; },
   board() { if (['round', 'reveal'].includes(G.phase)) { G.cur = null; G.buzz = null; G.tried = []; G.last = null; G.isDouble = false; go('board'); } },
@@ -137,7 +140,7 @@ function view(role, me) {
   const c = clue(), host = role === 'host', shown = G.phase === 'reveal', f = G.final, fin = cfg.final;
   const v = {
     t: 'state', now: Date.now(), role, phase: G.phase, mode: G.mode, seq: G.seq, round: G.round, rounds: cfg.rounds.length, values: cfg.rounds[G.round].values,
-    title: cfg.settings.title, host: cfg.settings.host, sound: 1, muted: !!G.muted, url: joinURL(), urls: lanURLs(), showQR: !!G.showQR, families: cfg.teams, rides: cfg.families, people: cfg.people, deadline: G.deadline, dur: G.dur, timeUp: G.timeUp,
+    title: cfg.settings.title, host: cfg.settings.host, sound: 1, muted: !!G.muted, introPaused: !!G.introPaused, introReturn: G.introReturn || null, url: joinURL(), urls: lanURLs(), showQR: !!G.showQR, families: cfg.teams, rides: cfg.families, people: cfg.people, deadline: G.deadline, dur: G.dur, timeUp: G.timeUp,
     left: left(G.round), control: G.control, buzz: G.buzz, tried: G.tried, last: G.last, wager: G.wager, isDouble: G.isDouble, undone: G.undone,
     players: players.map(p => ({ id: p.id, name: p.name, cast: p.cast, team: p.team, photo: p.photo || 0, on: p.on, unit: unitOf(p) })),
     scores: Object.fromEntries(units().map(u => [u, score(u)])),
@@ -216,7 +219,7 @@ function handle(ws, m) {
     if (G.round >= cfg.rounds.length) G.round = 0; return push();
   }
   if (ws.editor && m.t === 'img') { const b = jpeg(m.data); if (!b) return; const n = rid() + '.jpg'; fs.writeFileSync(path.join(IMG, n), Buffer.from(b, 'base64')); return ws.send(JSON.stringify({ t: 'img', id: m.id, src: '/img/' + n })); }
-  if (ws.role === 'tv' && m.t === 'introDone') { if (G.phase === 'intro') { go('round'); push(); } return; }
+  if (ws.role === 'tv' && m.t === 'introDone') { if (G.phase === 'intro') { const back = G.introReturn || 'round'; G.introReturn = null; G.introPaused = false; go(back); push(); } return; }
   if (ws.role === 'tv' && m.t === 'closeQR') { if (G.showQR) { G.showQR = false; push(); } return; }
   if (ws.role === 'host' && m.t === 'do' && Object.prototype.hasOwnProperty.call(HOST, m.a)) { if (HOST[m.a](m) !== true) push(); return; }
   if (ws.role !== 'player') return;
