@@ -1,0 +1,2 @@
+// run from film/: updates public/intro.json so the game accepts the video for the current names, lines and looks
+const fs=require('fs'),r=process.argv[2]||'..';const g=JSON.parse(fs.readFileSync(r+'/data/game.json'));const t=JSON.stringify([g.settings.title,g.settings.host,g.people.map(p=>[p.id,p.name,p.line,p.team,p.family,p.look,(p.gag||{}).say])]);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;fs.writeFileSync(r+'/public/intro.json',JSON.stringify({sig:h}));console.log(h)

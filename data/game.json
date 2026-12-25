@@ -57,7 +57,7 @@
    "name": "Kenzie",
    "family": 0,
    "kind": "woman",
-   "line": "Married the host. Gets zero hints.",
+   "line": "Still cannot say the letter G.",
    "look": {
     "skin": "#f6cfae",
     "hair": "#4a2f22",
@@ -66,8 +66,8 @@
     "pattern": "flakes"
    },
    "gag": {
-    "sticker": "💡",
-    "say": "Not even one hint?"
+    "sticker": "🤕",
+    "say": "That's JORJ-us!"
    },
    "team": 1
   },
@@ -249,7 +249,7 @@
    "name": "Case",
    "family": 3,
    "kind": "man",
-   "line": "Here to crack every question.",
+   "line": "The cutest little baby boy ever.",
    "look": {
     "skin": "#f6cfae",
     "hair": "#a8733d",
@@ -258,8 +258,8 @@
     "pattern": "flakes"
    },
    "gag": {
-    "sticker": "💼",
-    "say": "Case closed."
+    "sticker": "🍼",
+    "say": "I'm not a baby."
    },
    "team": 0
   },
@@ -268,7 +268,7 @@
    "name": "Cass",
    "family": 3,
    "kind": "woman",
-   "line": "Already knows the answer.",
+   "line": "The queen of doing nails.",
    "look": {
     "skin": "#f6cfae",
     "hair": "#c08a4a",
@@ -277,7 +277,8 @@
     "pattern": "trees"
    },
    "gag": {
-    "sticker": "⚡"
+    "sticker": "💅",
+    "say": "Nailed it."
    },
    "team": 1
   },
