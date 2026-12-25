@@ -462,6 +462,7 @@ function render() {
   $('#sndbtn').classList.toggle('mid', S.phase === 'board');
   $('#sndbtn').classList.toggle('clue-pos', ['clue', 'open', 'answer', 'reveal', 'final-clue'].includes(S.phase));
   if (S.phase === 'lobby') localQR = false;
+  Snd.mute(S.muted);
   drawQRModal();
   if (up) up(); music();
 }

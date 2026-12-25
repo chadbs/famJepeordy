@@ -54,6 +54,8 @@ const Snd = (() => {
     scream: t => { for (let i = 0; i < 3; i++) tone(880 + i * 13, t, .9, .07, 'sawtooth', out, 1250); }, splash: t => { noise(t, .7, .28, 1400, out, 'bandpass'); noise(t + .15, .6, .15, 4000); }, tick: t => tone(1500, t, .05, .12, 'square'),
     drum: t => { for (let i = 0; i < 24; i++) noise(t + i * .055, .06, .07 + i * .009, 1500); noise(t + 1.35, .8, .3, 4000); },
   };
-  return { init, on, tune, stop, tunes: Object.keys(TUNES), fx: k => { if (on() && Object.prototype.hasOwnProperty.call(FX, k)) FX[k](ctx.currentTime + .01); },
-    say, hush, ready: l => Promise.all(l.map(t => clip(t))) };
+  let muted = false;
+  function mute(v) { muted = !!v; if (out && ctx) out.gain.setValueAtTime(muted ? 0 : .8, ctx.currentTime); if (muted) hush(); }
+  return { init, on, tune, stop, mute, tunes: Object.keys(TUNES), fx: k => { if (!muted && on() && Object.prototype.hasOwnProperty.call(FX, k)) FX[k](ctx.currentTime + .01); },
+    say: (t, fb) => muted ? Promise.resolve() : say(t, fb), hush, ready: l => Promise.all(l.map(t => clip(t))) };
 })();
