@@ -134,7 +134,7 @@
    "name": "Lindsay",
    "family": 1,
    "kind": "woman",
-   "line": "Sleeps in lofts. Wins in living rooms.",
+   "line": "Cannot keep a secret.",
    "look": {
     "skin": "#f6cfae",
     "hair": "#b98246",
@@ -143,7 +143,8 @@
     "pattern": "flakes"
    },
    "gag": {
-    "sticker": "🏆"
+    "sticker": "🤫",
+    "say": "I wasn't supposed to say that!"
    },
    "team": 1
   },

@@ -168,7 +168,7 @@ for s in T['shots']:
         add('fx',flt(noise(1.4),[300,900],'band')*np.sin(np.pi*tt(1.4)/1.4),t,.15);shout('aww',t+1.25,22,.25,.15);spark(t+1.0,.07,8)
     else:
         fall(t+.02,.42);slam(t+.45,1.05);pyro(t+.45,.8);roar(t+.5,.75,10);add('mus',crash(),t+.45,.22,0,.3)
-        cut=ln-.1 if i=='dad' else sa-.12 if i in('nick','mom') else 1e9;x=t;k=0
+        cut=ln-.1 if i=='dad' else sa-.12 if i in('nick','mom','lindsay') else 1e9;x=t;k=0
         while x<t+d-.05:
             if x<cut-.2:bar(x,k+(bi*4)%16,2 if k%4!=3 else 1,key)
             x+=1;k+=1
@@ -194,7 +194,9 @@ for s in T['shots']:
     if i=='addy':[pop(sa+.25+j*.16,480+j*110,.25,(-.5,0,.5)[j]) for j in range(3)];shout('laugh',sa+.5,6,.2,.07)
     if i=='sophie':
         for j in range(16):tq=ln+j*.115;x=rec('s_sophie');q=1/rng.uniform(.92,1.12);x=np.interp(np.arange(0,len(x)-1,1/q),np.arange(len(x)),x);add('char',x/np.abs(x).max()*.8,tq,.75 if j<3 else .5,rng.uniform(-.8,.8),.2);pop(tq,400+j*45,.16,rng.uniform(-.7,.7))
-    if i=='lindsay':spark(ln+1.2,.14,10,86);roar(sa+.1,.7,12)
+    if i=='lindsay':
+        h0=sa+s['sd']+.1;bm=h0+1.55;whoosh(sa-.1,.3);q=tt(1.55);add('fx',np.tanh(2*np.sin(2*np.pi*np.cumsum(260*2**(2.2*q/1.55)*(1+.05*np.sin(2*np.pi*15*q)))/SR))*(q/1.55)**1.3,h0,.2,-.2,.15);add('fx',flt(noise(1.55),[3000,9000],'band')*(q/1.55)**2,h0,.3,0,.1);[add('mus',taiko(80+j*4),h0+j*.13,.12+.03*j,0,.2) for j in range(12)];char('lh',h0+.15,.8,-.2)
+        slam(bm,1.3);pyro(bm,1);splash(bm,.25);char('lb',bm+.08,1.05,-.1);shout('ohh',bm+.3,24,.2,.15);[pop(bm+.1+j*.3,420+j*70,.22,rng.uniform(-.7,.7)) for j in range(9)];shout('laugh',bm+1.5,14,.4,.1)
     if i=='bryn':splash(ln+.25,.8);splash(sa+.35,1);whoosh(sa,.5,.7)
     if i=='taylor':spark(ln+1.6,.09,12,82);[pop(ln+1.5+j*.12,600+30*j,.13,rng.uniform(-.7,.7)) for j in range(9)];shout('aww',ln+2.0,10,.2,.07);shout('laugh',sa+.5,6,.2,.07)
     if i=='cass':[spark(ln+.1+j*.3,.09,7,84+j*2) for j in range(3)];ding(ln+.5,1);spark(sa,.15,12,88);roar(sa+.2,.7,10)
