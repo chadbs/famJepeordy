@@ -1,0 +1,3 @@
+data/saved-game.json
+data/*.bak
+.DS_Store

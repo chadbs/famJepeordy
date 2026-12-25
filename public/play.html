@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#08251f"><title>Christmas Showdown — Buzzer</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/base.css">
+<style>
+html,body{height:100%;overscroll-behavior:none}
+body{background:radial-gradient(ellipse at 50% 0%,#154d42 0%,#07201c 62%);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+main{min-height:100dvh;padding:calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-width:600px;margin:auto}
+h1{font-size:34px;text-align:center;color:var(--gold);text-shadow:0 3px 0 var(--dark)}
+.sub{text-align:center;margin:-6px 0 2px;color:var(--ice);font-weight:800;font-size:15px}
+.team-sec{background:#0b3029cc;border:2px solid #ffffff16;border-radius:22px;padding:12px 10px 14px}
+.team-sec.t0{border-top:5px solid var(--boys)}.team-sec.t1{border-top:5px solid var(--girls)}
+.team-hdr{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px}
+.team-hdr b{font:400 22px/1 Lilita;letter-spacing:.02em;padding:5px 14px;border-radius:18px;color:#fff}
+.team-sec.t0 .team-hdr b{background:var(--boys)}.team-sec.t1 .team-hdr b{background:var(--girls)}
+.team-hdr span{font-size:13px;font-weight:800;color:var(--ice);opacity:.85}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}
+.grid button{background:none;padding:4px 2px;font-weight:800;font-size:15px;line-height:1.12;border-radius:16px;transition:transform .12s}
+.grid button:active:not(:disabled){transform:scale(.95)}
+.grid .c{width:78px;height:78px;border-radius:50%;margin:0 auto 6px;background:var(--k,#2c7a68);overflow:hidden;padding-top:5px;border:3px solid #ffffff28;box-shadow:0 4px 10px #0004}
+.grid button.sel .c{border-color:var(--gold);box-shadow:0 0 0 4px #ffc94d55,0 6px 14px #0005}
+.grid button.sel{color:var(--gold);background:#ffffff12}
+.grid button:disabled{opacity:.32}.grid small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.guest-box{background:#0b3029cc;border:2px solid #ffffff16;border-radius:22px;padding:12px;display:grid;gap:10px}
+.guest-btn{display:flex;align-items:center;gap:12px;background:#124238;border-radius:16px;padding:8px 14px;font-weight:800;text-align:left;border:2px solid transparent}
+.guest-btn.sel{border-color:var(--gold);background:#175044;color:var(--gold)}
+.guest-btn .c{width:48px;height:48px;border-radius:50%;background:#2c7a68;overflow:hidden;padding-top:4px;flex:none}
+.t-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t-pick button{border-radius:14px;padding:12px;font:400 20px/1 Lilita;background:#103830;color:#cfe7e3;border:2px solid #ffffff1a}
+.t-pick button.on.t0{background:var(--boys);color:#fff;border-color:#93c5fd}
+.t-pick button.on.t1{background:var(--girls);color:#fff;border-color:#fda4af}
+.join-foot{position:sticky;bottom:0;padding:10px 0 calc(6px + env(safe-area-inset-bottom));background:linear-gradient(#07201c00,#07201c 28%);display:grid;gap:8px;z-index:5}
+.go{background:linear-gradient(180deg,#ffe07d,#ffc94d);color:#3b2206;font:400 26px Lilita;border-radius:18px;padding:15px;width:100%;min-height:58px;box-shadow:0 5px 0 var(--gold-dark)}
+.go:active:not(:disabled){translate:0 3px;box-shadow:0 2px 0 var(--gold-dark)}
+.go:disabled{opacity:.38;box-shadow:none}
+.alt{background:#124238;border:1px solid #ffffff1c;border-radius:14px;padding:12px;font-weight:800;min-height:46px;text-align:center}
+input[type=text]{width:100%;background:var(--cream);color:#2d1a14;border:0;border-radius:14px;padding:13px 14px;font-size:19px;font-weight:800;user-select:text;-webkit-user-select:text}
+
+/* in-game header & live scoreboard */
+.topbar{display:grid;gap:8px}
+.me{display:flex;align-items:center;gap:10px;background:#0b3029dd;border:2px solid #ffffff1c;border-radius:20px;padding:8px 12px}
+.me .c{width:48px;height:48px;border-radius:50%;background:var(--tc,#2c7a68);overflow:hidden;flex:none;padding-top:3px;border:2px solid #fff}
+.me img{width:48px;height:48px;margin-top:-3px;object-fit:cover}
+.me .info{flex:1;min-width:0}
+.me b{display:block;font:400 22px/1.05 Lilita;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me .tpill{display:inline-block;margin-top:2px;font:800 12px/1 Fig;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:10px;color:#fff;background:var(--tc,#2c7a68)}
+.me i{font:400 30px Lilita;color:var(--gold)}
+.mini-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini-tm{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;border-radius:14px;font-weight:800;font-size:14px;border:2px solid #ffffff20}
+.mini-tm.t0{background:linear-gradient(135deg,#1d4ed8,#153482)}.mini-tm.t1{background:linear-gradient(135deg,#d62849,#881337)}
+.mini-tm.mine{border-color:var(--gold)}
+.mini-tm i{font:400 20px/1 Lilita;color:var(--gold)}
+.clue-mini{background:var(--cream);color:#2c1b16;border-radius:18px;padding:11px 14px;box-shadow:0 6px 18px #0004}
+.clue-mini .cm-top{display:flex;justify-content:space-between;align-items:center;font:400 16px/1 Lilita;color:#0e3e39;margin-bottom:4px}
+.clue-mini .cm-top b{color:var(--red)}
+.clue-mini p{margin:0;font:800 17px/1.25 Fig;color:#241511}
+
+/* buzzer */
+#buzz{flex:1;min-height:260px;width:100%;background:none;padding:0;display:grid;place-items:center;touch-action:none;color:#93c5ba}
+#buzz span{width:min(80vw,48dvh,390px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;padding:24px;font:400 42px/1.08 Lilita;background:radial-gradient(circle at 50% 28%,#1c564a,#0f352d 72%);box-shadow:0 16px 0 #08201b,0 0 0 12px #0b2d26,0 20px 40px #0005;transition:translate .06s,box-shadow .06s}
+#buzz small{display:block;font:800 17px/1.3 Fig;margin-top:10px}
+#buzz.wait span{color:#ffe9b0;background:radial-gradient(circle at 50% 24%,#7a5317,#4d3109 72%);box-shadow:0 16px 0 #311e04,0 0 0 12px #ffc94d44}
+#buzz.go2{color:#fff}#buzz.go2 span{font-size:78px;background:radial-gradient(circle at 50% 24%,#ff6b81,#d62849 62%,#9f1239);box-shadow:0 18px 0 #6b0d26,0 0 0 14px #fff7e8,0 0 85px 24px #f43f5e77;animation:bpulse .7s infinite alternate}
+@keyframes bpulse{to{transform:scale(1.03)}}
+#buzz.hit{color:#3b2206}#buzz.hit span{font-size:60px;translate:0 12px;background:radial-gradient(circle at 50% 24%,#ffe08a,#ffc94d 65%);box-shadow:0 6px 0 #b9852a,0 0 0 14px #fff7e8}
+#buzz.mine{color:#fff}#buzz.mine span{background:radial-gradient(circle at 50% 24%,#4ade80,#1fa860 65%);box-shadow:0 16px 0 #13683b,0 0 0 14px #fff7e8}
+#buzz.no span{background:#2d2226;box-shadow:0 16px 0 #1b1316,0 0 0 12px #0b2d26;color:#c9999d}
+#buzz.early span{animation:sk .3s}@keyframes sk{25%{translate:-10px}50%{translate:10px}75%{translate:-6px}}
+
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center}.mid .c{width:min(46vw,200px);margin:0 auto}.mid h2{font-size:32px}.mid p{margin:0;font-size:18px;color:var(--ice)}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold)}.w{font:400 66px/1 Lilita;color:var(--gold)}.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#net{position:fixed;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;background:var(--dark);text-align:center;font-weight:800;z-index:9}[hidden]{display:none!important}
+</style></head><body><div id="net" hidden>Reconnecting…</div><main id="m"></main><video id="awake" src="/awake.mp4" playsinline loop muted style="position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none"></video>
+<script src="/net.js"></script><script src="/cast.js"></script>
+<script>
+const m = document.getElementById('m'); let S = null, J = null, sel = null, gTeam = 0, photo = null, key = '', goT = 0, goSeq = 0, sent = 0, lock = 0, amt = 0, vib = n => { try { navigator.vibrate && navigator.vibrate(n); } catch { } };
+const net = connect(() => ({ role: 'player', token: store.get('tok') }), on, ok => document.getElementById('net').hidden = ok);
+function on(x) {
+  if (x.t === 'state') { const p = S; S = x; J = null; if (x.phase === 'open' && x.seq !== goSeq) { goSeq = x.seq; goT = performance.now(); sent = 0; } if (x.phase === 'answer' && x.buzz === x.me && !(p && p.phase === 'answer')) vib([60, 40, 120]); draw(); }
+  if (x.t === 'join') { S = null; const was = J; J = x; if (was) { const t = document.getElementById('nm'); J.nm = t ? t.value : ''; } key = ''; join(); }
+  if (x.t === 'token') { store.set('tok', x.token); awake(); }
+  if (x.t === 'taken') { sel = null; net.again(); }
+  if (x.t === 'out') { store.del('tok'); sel = null; net.again(); }
+}
+let wl; function awake() { document.getElementById('awake').play().catch(() => { }); if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => wl = w).catch(() => { }); }
+addEventListener('visibilitychange', () => { if (!document.hidden && S) awake(); }); addEventListener('pointerdown', () => { if (S) awake(); }, { once: true });
+function join() {
+  const t = id => J.taken.find(x => x.cast === id && x.on), other = sel === '*';
+  const charBtn = p => `<button data-p="${esc(p.id)}" class="${sel === p.id ? 'sel' : ''}" ${t(p.id) ? 'disabled' : ''}><div class="c" style="--k:${shade(deep(p.look.top), .3)}">${castSVG(p, { head: 1 })}</div>${esc(p.name)}${t(p.id) ? '<small>playing</small>' : ''}</button>`;
+  const rosterHTML = J.mode === 'teams' && J.families.length >= 2
+    ? [0, 1].map(ti => {
+        const list = J.people.filter(p => p.team === ti), inCnt = list.filter(p => t(p.id)).length;
+        return `<section class="team-sec t${ti}"><div class="team-hdr"><b>${esc(J.families[ti].name)}</b><span>${inCnt} / ${list.length} in</span></div><div class="grid">${list.map(charBtn).join('')}</div></section>`;
+      }).join('')
+    : `<section class="team-sec"><div class="grid">${J.people.map(charBtn).join('')}</div></section>`;
+  m.innerHTML = `<h1>${esc(J.title || 'Christmas Showdown')}</h1><p class="sub">${J.mode === 'teams' ? 'Boys vs. Girls · Tap your character to join' : 'Tap your character to join'}</p>${rosterHTML}
+  <div class="guest-box"><button data-p="*" class="guest-btn ${other ? 'sel' : ''}"><div class="c">${castSVG({ kind: 'woman', look: { style: 'curly', hair: '#a24b2a', top: '#2c9aa0' } }, { head: 1 })}</div><div><div>Someone else</div><small style="opacity:.8;font-weight:500">Join as a guest player</small></div></button>
+  ${other ? `<input id="nm" type="text" maxlength="18" placeholder="Your name" autocomplete="off" value="${esc(J.nm || '')}">${J.mode === 'teams' ? `<div class="t-pick">${J.families.map((f, i) => `<button type="button" data-gt="${i}" class="t${i} ${gTeam === i ? 'on' : ''}">${esc(f.name)}</button>`).join('')}</div>` : ''}` : ''}</div>
+  <div class="join-foot"><label class="alt">${photo ? 'Selfie added ✓ Tap to retake' : '📸 Add a selfie (optional)'}<input id="ph" type="file" accept="image/*" capture="user" hidden></label><button class="go" id="j" ${sel ? '' : 'disabled'}>${sel && sel !== '*' ? `Play as ${esc((J.people.find(x => x.id === sel) || {}).name || '')}!` : 'Let’s play!'}</button></div>`;
+  m.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { sel = b.dataset.p; const n = document.getElementById('nm'); if (n) J.nm = n.value; join(); if (sel === '*') document.getElementById('nm').focus(); });
+  m.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => { gTeam = +b.dataset.gt; const n = document.getElementById('nm'); if (n) J.nm = n.value; join(); });
+  document.getElementById('ph').onchange = async e => { const f = e.target.files[0]; if (!f) return; const i = new Image(); i.onload = () => { const c = document.createElement('canvas'), n = Math.min(i.width, i.height); c.width = c.height = 420; c.getContext('2d').drawImage(i, (i.width - n) / 2, (i.height - n) / 2, n, n, 0, 0, 420, 420); photo = c.toDataURL('image/jpeg', .82); URL.revokeObjectURL(i.src); const nm = document.getElementById('nm'); if (nm) J.nm = nm.value; join(); }; i.src = URL.createObjectURL(f); };
+  document.getElementById('j').onclick = () => { const nm = document.getElementById('nm'); if (nm && !nm.value.trim()) return nm.focus(); awake(); net.send('join', { cast: sel === '*' ? null : sel, name: nm ? nm.value : '', team: gTeam, photo }); };
+}
+const me = () => S.players.find(p => p.id === S.me), pn = id => (S.players.find(p => p.id === id) || {}).name || '';
+const pteam = p => S.mode === 'teams' && S.families[p.team] ? S.families[p.team] : null;
+function set(k, html, after) {
+  if (key !== k) {
+    key = k;
+    m.innerHTML = `<div class="topbar"><div class="me"><div class="c"></div><div class="info"><b></b><span class="tpill" hidden></span></div><i></i></div><div class="mini-vs" id="mvs" hidden></div></div>` + html;
+    m.querySelector('.me .c').innerHTML = face(S, me());
+    if (after) after();
+  }
+  const p = me(), tm = pteam(p);
+  m.querySelector('.me').style.setProperty('--tc', tm ? tm.color : '#2c7a68');
+  m.querySelector('.me b').textContent = p.name;
+  const tp = m.querySelector('.me .tpill');
+  if (tm) { tp.hidden = false; tp.textContent = tm.name; } else tp.hidden = true;
+  m.querySelector('.me i').textContent = money(S.scores[p.unit] || 0);
+  const mvs = document.getElementById('mvs');
+  if (S.mode === 'teams' && S.families.length >= 2 && S.phase !== 'lobby') {
+    mvs.hidden = false;
+    mvs.innerHTML = [0, 1].map(i => `<div class="mini-tm t${i} ${p.team === i ? 'mine' : ''}"><span>${esc(S.families[i].name)}</span><i>${money(S.scores['t' + i] || 0)}</i></div>`).join('');
+  } else mvs.hidden = true;
+}
+const char = mood => `<div class="c ${mood === 'cheer' ? 'cheer' : ''}">${castSVG(whoIs(S, me()), { mood })}</div>`;
+function wager(k, title) { set(k, `<div class="mid"><h2>${title}</h2><div class="w"></div><input type="range" id="r" min="0" max="${S.maxWager}" step="50"><div class="chips">${[['None', 0], ['Half', .5], ['Most', .8], ['All in', 1]].map(c => `<button class="alt" data-v="${c[1]}">${c[0]}</button>`).join('')}</div><button class="go" id="ok">Lock it in</button><p id="done"></p></div>`, () => {
+  const r = document.getElementById('r'), w = m.querySelector('.w'), max = S.maxWager; const put = v => { amt = Math.max(0, Math.min(max, v)); w.textContent = money(amt); }; const mine = S.final && S.final.myW; r.value = mine ?? Math.round(max / 2 / 50) * 50; put(+r.value);
+  r.oninput = () => put(+r.value >= max - 25 ? max : +r.value); m.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { put(Math.round(max * b.dataset.v / 50) * 50); if (b.dataset.v === '1') put(max); r.value = amt; }); document.getElementById('ok').onclick = () => { net.send('wager', { amount: amt }); vib(30); }; }); }
+function draw() {
+  const p = me(); if (!p) return; const ph = S.phase, mineBuzz = S.buzz === S.me, tm = pteam(p);
+  const otherTm = S.mode === 'teams' && S.families.length >= 2 ? S.families[p.team ? 0 : 1] : null;
+  if (ph === 'wager' && S.control === S.me) return wager('w' + S.seq, 'Daily Double! What’s your wager?');
+  if (ph === 'final-cat') { wager('fw', `${tm ? esc(tm.name) + ' · ' : ''}Final Jeopardy: ${esc(S.final.cat)}`); const d = document.getElementById('done'); d.textContent = S.final.myW != null ? `Team wager locked in: ${money(S.final.myW)} (can still change)` : `Huddle with your team! Bet up to ${money(S.maxWager)} on one phone.`; return; }
+  if (ph === 'final-clue') {
+    set('fa', `<div class="mid"><h2 id="fq"></h2><input id="an" type="text" maxlength="80" placeholder="${tm ? esc(tm.name) + ' team answer' : 'Your answer'}" autocomplete="off" autocapitalize="sentences"><button class="go" id="ok">Send team answer</button><p id="done"></p></div>`, () => {
+      document.getElementById('fq').textContent = S.final.q; const a = document.getElementById('an'); a.value = S.final.myA || ''; let t;
+      a.oninput = () => { document.getElementById('done').textContent = ''; clearTimeout(t); t = setTimeout(() => net.send('answer', { text: a.value }), 250); };
+      const go = () => { clearTimeout(t); net.send('answer', { text: a.value, done: 1 }); a.blur(); vib(30); };
+      document.getElementById('ok').onclick = go; a.onkeydown = e => { if (e.key === 'Enter') go(); };
+    });
+    const d = document.getElementById('done');
+    if (d) d.textContent = S.final.myA ? `Team answer saved: “${S.final.myA}” (editable until time’s up)` : 'Huddle up! Only one teammate needs to send the answer.';
+    return;
+  }
+  if (['clue', 'open', 'answer', 'reveal', 'board', 'wager'].includes(ph)) {
+    set('buzz', '<div id="cm"></div><button id="buzz"></button>', () => { const b = document.getElementById('buzz'); b.addEventListener('pointerdown', e => { e.preventDefault(); press(b); }); b.addEventListener('contextmenu', e => e.preventDefault()); });
+    const cm = document.getElementById('cm');
+    if (S.clue && ['clue', 'open', 'answer', 'reveal'].includes(ph)) {
+      cm.innerHTML = `<div class="clue-mini"><div class="cm-top"><span>${esc(S.clue.cat)}</span><b>${S.isDouble ? 'Daily Double · ' + money(S.wager) : '$' + S.clue.value}</b></div><p>${esc(S.clue.q || (S.clue.audio ? '🎵 Listen to the TV!' : 'Look at the TV!'))}</p></div>`;
+    } else cm.innerHTML = '';
+    const b = document.getElementById('buzz'), out = S.tried.includes(p.unit), hit = ph === 'open' && sent === S.seq && !out, isRebound = S.tried.length > 0 && !out; let c = '', t = '';
+    if (ph === 'board') { t = S.control === S.me ? 'You pick!<small>Call out a category and amount</small>' : `Look at the TV<small>${S.control ? esc(pn(S.control)) + ' picks next' : 'Next clue coming up'}</small>`; c = S.control === S.me ? 'mine' : ''; }
+    if (ph === 'wager') t = `Daily Double!<small>${S.control ? esc(pn(S.control)) + ' is placing a wager' : ''}</small>`;
+    if (ph === 'clue') { t = 'Listen up…<small>Don’t tap early (0.75s lockout)</small>'; c = 'wait'; }
+    if (ph === 'open') {
+      if (out) { t = 'Locked out<small>' + (otherTm ? esc(otherTm.name) + ' get the rebound' : 'You already guessed') + '</small>'; c = 'no'; }
+      else if (hit) { t = 'BUZZED!'; c = 'hit'; }
+      else if (isRebound) { t = 'BUZZ!<small>Rebound — you buzz, you answer!</small>'; c = 'go2'; }
+      else { t = 'BUZZ!<small>If you buzz, you answer!</small>'; c = 'go2'; }
+    }
+    if (ph === 'answer') {
+      const bp = S.players.find(x => x.id === S.buzz), btm = bp && pteam(bp), sameTeam = bp && bp.unit === p.unit;
+      if (mineBuzz) { t = 'You’re up!<small>Answer right away — no team help!</small>'; c = 'mine'; }
+      else if (sameTeam) { t = `Shhh! ${esc(pn(S.buzz))}<small>No helping your teammate!</small>`; c = 'no'; }
+      else t = `${esc(pn(S.buzz))}<small>${btm ? esc(btm.name) + ' · ' : ''}${S.isDouble ? 'playing Daily Double' : 'ready for the rebound…'}</small>`;
+    }
+    if (ph === 'reveal') { const L = S.last || {}; if (L.kind === 'right' && L.pid === S.me) { t = 'You got it!<small>+' + money(L.v) + '</small>'; c = 'mine'; } else t = `<small>The answer was</small>${esc(S.clue.a)}`; }
+    b.className = c; if (b._t !== t) b.innerHTML = `<span><div>${b._t = t}</div></span>`; b.firstChild.style.fontSize = ph === 'reveal' && S.clue.a.length > 16 ? '30px' : ''; return;
+  }
+  if (ph === 'final-judge') { const f = S.final, mine = f.unit === p.unit; set('fj' + f.unit + f.step, `<div class="mid">${char(mine && f.step === 'scored' ? f.results[p.unit] ? 'cheer' : 'sad' : '')}<h2>${f.step === 'done' ? esc(f.a) : mine ? 'It’s your turn. Look at the TV!' : 'Final answers are on the TV'}</h2></div>`); return; }
+  if (ph === 'winner') { const top = Math.max(...Object.values(S.scores)), w = (S.scores[p.unit] || 0) === top; set('win', `<div class="mid">${char(w ? 'cheer' : '')}<h2>${w ? (tm ? esc(tm.name) + ' Won!' : 'You won!') : 'Good game!'}</h2><p>${w ? 'Brag responsibly.' : 'Rematch next year.'}</p></div>`); return; }
+  set('lob' + ph, `<div class="mid">${char('')}<h2>${ph === 'intro' ? 'Look at the TV!' : 'You’re in!'}</h2><p>${ph === 'lobby' ? (tm ? `Playing for ${esc(tm.name)}. ` : '') + 'If you buzz in, you have to answer on your own—no team hints!' : ''}</p>${ph === 'lobby' ? '<button class="alt" id="lv">Not me? Switch character</button>' : ''}</div>`, () => { const l = document.getElementById('lv'); if (l) l.onclick = () => net.send('leave'); });
+}
+function press(b) {
+  if (!S || performance.now() < lock) return;
+  if (S.phase === 'open' && !S.tried.includes(me().unit)) { if (sent === S.seq) return; if (net.send('buzz', { seq: S.seq, rt: performance.now() - goT })) { sent = S.seq; vib(40); draw(); } }
+  else if (S.phase === 'clue') { lock = performance.now() + 750; b.classList.remove('early'); void b.offsetWidth; b.classList.add('early'); b._t = 'early'; b.innerHTML = '<span><div>Too early!<small>0.75s lockout</small></div></span>'; vib([20, 30, 20]); setTimeout(() => S && draw(), 770); }
+}
+</script></body></html>

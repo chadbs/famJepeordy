@@ -1,0 +1,28 @@
+@font-face{font-family:Lilita;src:url(/fonts/lilita.woff2) format('woff2');font-display:block}
+@font-face{font-family:Fig;src:url(/fonts/fig5.woff2) format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:Fig;src:url(/fonts/fig8.woff2) format('woff2');font-weight:800;font-display:block}
+:root{
+  --pine:#0f3b33;--deep:#07201c;--forest:#134c42;
+  --red:#d62849;--dark:#7d1428;
+  --boys:#2563eb;--boys-dark:#173d96;--boys-soft:#93c5fd;
+  --girls:#d62849;--girls-dark:#881337;--girls-soft:#fda4af;
+  --cream:#fff7e8;--ice:#a8e6e2;--gold:#ffc94d;--gold-dark:#b87814;--ok:#22b56b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--deep);color:var(--cream);font:500 17px/1.4 Fig,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.d{font-family:Lilita,Impact,sans-serif;font-weight:400;line-height:1.04;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}
+.c svg{display:block;width:100%;height:auto;overflow:visible}
+/* cast movement (coordinates are in the character's own 200x290 space) */
+.c .hd{transform-origin:100px 140px;animation:bob 2.6s ease-in-out infinite}
+.c .bd{transform-origin:100px 285px;animation:breathe 2.6s ease-in-out infinite}
+.c .ey{transform-box:fill-box;transform-origin:center;animation:blink 4.3s infinite}
+.c .wv{animation:wave 1s ease-in-out infinite}
+.c .tk{transform-box:fill-box;transform-origin:50% 0;animation:talk .32s ease-in-out infinite alternate}
+.cheer .bd{animation:hop .5s cubic-bezier(.3,0,.5,1) infinite alternate}
+@keyframes bob{50%{transform:rotate(2.5deg)}}@keyframes breathe{50%{transform:scaleY(1.012)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes wave{0%,100%{rotate:-6deg}50%{rotate:14deg}}@keyframes talk{from{transform:scaleY(.35)}}
+@keyframes hop{from{transform:scaleY(.95)}to{transform:translateY(-22px)}}
+@media(prefers-reduced-motion:reduce){.c *{animation:none!important}}
