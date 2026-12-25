@@ -471,11 +471,12 @@ const COOKIE = '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill
 const GOLF = '<svg viewBox="0 0 900 300" style="overflow:visible"><path d="M0 300Q450 120 900 300Z" fill="#2f8f4f"/><ellipse cx="560" cy="226" rx="34" ry="9" fill="#0b2b18"/><path d="M560 226V20" stroke="#fff" stroke-width="8"/><path d="M563 22l110 34-110 36z" fill="#e23c45"/><circle class="ball" cx="0" cy="0" r="17" fill="#fff" stroke="#cdd6d3" stroke-width="3"/></svg>';
 const HEART = 'M50 88C-22 40 14-6 50 26 86-6 122 40 50 88Z';
 // The produced intro video. If names, lines, teams or looks change on /edit, the drawn version below plays instead so nothing is out of date.
-let vid = null, film = null; const filmSig = S => { const t = JSON.stringify([S.title, S.host, S.people.map(p => [p.id, p.name, p.line, p.team, p.family, p.look, (p.gag || {}).say])]); let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h; };
-fetch('/intro.json').then(r => r.ok ? r.json() : null).then(x => { film = x; if (!x) return; const v = document.createElement('video'); v.preload = 'auto'; v.src = '/intro.mp4'; v.load(); film.v = v; }).catch(() => { });
-function intro() {
+let vid = null, film = null, filmDone = false; const filmSig = S => { const t = JSON.stringify([S.title, S.host, S.people.map(p => [p.id, p.name, p.line, p.team, p.family, p.look, (p.gag || {}).say])]); let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h; };
+const filmReady = fetch('/intro.json').then(r => r.ok ? r.json() : null).then(x => { film = x; if (!x) return; const v = document.createElement('video'); v.preload = 'auto'; v.src = '/intro.mp4'; v.load(); film.v = v; }).catch(() => { }).finally(() => { filmDone = true; });
+async function intro() {
+  const me = run; if (!filmDone) await filmReady; if (me !== run) return;
   if (!film || S.mode !== 'teams' || filmSig(S) !== film.sig) return liveIntro();
-  const me = run, v = vid = film.v; let on = false; const live = () => { if (me !== run || on || vid !== v) return; vid = null; music(true); liveIntro(); };
+  const v = vid = film.v; music(); let on = false; const live = () => { if (me !== run || on || vid !== v) return; vid = null; music(true); liveIntro(); };
   v.style.cssText = 'position:absolute;inset:0;width:1920px;height:1080px;z-index:46;background:#000;object-fit:cover'; v.playsInline = true; v.currentTime = 0; v.muted = !!S.muted; $('.intro').append(v);
   v.onplaying = () => { on = true; }; v.onerror = live; v.onended = () => { if (me === run) net.send('introDone'); };
   v.play().catch(() => { v.muted = true; v.play().catch(live); }); setTimeout(live, 6000);
