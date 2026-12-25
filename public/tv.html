@@ -154,14 +154,14 @@ html,body{height:100%;overflow:hidden;background:#041513}
 .delta-pop.pos{background:#1fa860}.delta-pop.neg{background:#d62849}
 
 /* clue */
-.clue{position:absolute;left:110px;right:110px;top:92px;height:634px;background:linear-gradient(180deg,#fffaf0 0%,#f7ebd4 100%);color:#2c1b16;border-radius:42px;box-shadow:0 16px 0 #00000042,0 28px 60px #0007;border:4px solid #ffffffcc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:126px 94px 44px;overflow:hidden}
-.clue .t{position:absolute;top:0;left:0;right:0;height:98px;padding:0 48px;display:flex;justify-content:space-between;align-items:center;font:400 46px/1 Lilita;color:#fff;background:linear-gradient(180deg,var(--g),var(--gd));box-shadow:0 6px 18px #0003}
-.clue .t .val-pill{background:#00000033;padding:10px 26px;border-radius:30px;color:var(--gold);text-shadow:0 3px 0 #0005}
-.clue .q{font:800 84px/1.15 Fig;text-wrap:balance;color:#241511}
-.clue .a{font:400 78px/1.05 Lilita;color:#fff;background:linear-gradient(180deg,#26a666,#1c7c4c);border:4px solid #fff7e8;border-radius:28px;padding:16px 46px 20px;margin-top:28px;box-shadow:0 10px 0 #125232,0 16px 32px #0004}
-.clue img.pic{max-width:1300px;max-height:250px;border-radius:18px;margin-bottom:22px;box-shadow:0 8px 24px #0003}
-.notes{display:flex;gap:18px;height:180px;align-items:center;margin-bottom:10px}.notes i{width:24px;border-radius:14px;background:var(--g);height:40px;animation:eq .6s infinite alternate ease-in-out}.notes i:nth-child(2n){animation-delay:.2s;opacity:.75}.notes i:nth-child(3n){animation-delay:.35s;opacity:.5}@keyframes eq{to{height:170px}}
-.stat{position:absolute;left:110px;right:110px;top:750px;height:92px;display:flex;align-items:center;justify-content:center;font:400 54px/1 Lilita;text-align:center;text-shadow:0 4px 0 #0006}
+.clue{position:absolute;left:56px;right:56px;top:82px;height:662px;background:linear-gradient(180deg,#fffdf8 0%,#fbf3e2 100%);color:#121816;border-radius:40px;box-shadow:0 16px 0 #00000042,0 28px 60px #0007;border:4px solid #ffffffdd;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 64px 30px;overflow:hidden}
+.clue .t{position:absolute;top:0;left:0;right:0;height:90px;padding:0 44px;display:flex;justify-content:space-between;align-items:center;font:400 46px/1 Lilita;color:#fff;background:linear-gradient(180deg,var(--g),var(--gd));box-shadow:0 6px 18px #0003}
+.clue .t .val-pill{background:#00000033;padding:9px 26px;border-radius:30px;color:var(--gold);text-shadow:0 3px 0 #0005}
+.clue .q{font:800 104px/1.12 Fig;letter-spacing:-.012em;text-wrap:balance;color:#111615;max-width:100%}
+.clue .a{font:400 76px/1.05 Lilita;color:#fff;background:linear-gradient(180deg,#26a666,#1c7c4c);border:4px solid #fff7e8;border-radius:28px;padding:14px 44px 18px;margin-top:22px;box-shadow:0 9px 0 #125232,0 16px 32px #0004}
+.clue img.pic{max-width:1300px;max-height:240px;border-radius:18px;margin-bottom:18px;box-shadow:0 8px 24px #0003}
+.notes{display:flex;gap:18px;height:170px;align-items:center;margin-bottom:12px}.notes i{width:24px;border-radius:14px;background:var(--g);height:40px;animation:eq .6s infinite alternate ease-in-out}.notes i:nth-child(2n){animation-delay:.2s;opacity:.75}.notes i:nth-child(3n){animation-delay:.35s;opacity:.5}@keyframes eq{to{height:160px}}
+.stat{position:absolute;left:56px;right:56px;top:758px;height:92px;display:flex;align-items:center;justify-content:center;font:400 54px/1 Lilita;text-align:center;text-shadow:0 4px 0 #0006}
 .stat .w{width:620px;height:22px;border-radius:14px;background:#062019c0;border:2px solid #ffffff24;overflow:hidden;box-shadow:0 6px 16px #0004}.stat .w i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,#f59e0b,#ffe07d)}
 .stat.go b{background:linear-gradient(180deg,#f43f5e,#c81e3a);color:#fff;border:4px solid #fff7e8;border-radius:60px;padding:14px 82px 18px;font-weight:400;font-size:62px;box-shadow:0 8px 0 var(--dark),0 0 50px #f43f5e88;text-shadow:none;animation:pulse .5s infinite alternate}@keyframes pulse{to{scale:1.07}}
 .hero{position:absolute;right:64px;bottom:0;width:370px;z-index:22}.hero .ph{width:350px;height:350px;border-radius:50%;object-fit:cover;border:12px solid var(--gold);margin:0 0 34px;box-shadow:0 16px 40px #0008}
@@ -373,7 +373,7 @@ const PH = {
   clue() {
     const c = S.clue, g = COL[c.c % 6];
     return [`clue${c.r}${c.c}${c.i}`, () => {
-      const n = [...(c.q || '')].length, sz = n < 14 && !/[a-z]/i.test(c.q) ? 230 : c.img || c.audio ? 54 : n < 60 ? 96 : n < 115 ? 82 : 68;
+      const n = [...(c.q || '')].length, sz = n < 14 && !/[a-z]/i.test(c.q) ? 230 : c.img || c.audio ? 72 : 124;
       return `<div class="clue" style="--g:${g};--gd:${shade(g, -.25)}"><div class="t"><span>${esc(c.cat)}</span><span class="val-pill">${S.isDouble ? 'Daily Double · ' + money(S.wager) : '$' + c.value}</span></div>${c.img ? `<img class="pic" src="${esc(c.img)}" alt="">` : ''}${c.audio ? `<div class="notes">${'<i></i>'.repeat(11)}</div>` : ''}<div class="q" style="font-size:${sz}px">${esc(c.q)}</div><div class="ans"></div></div><div class="stat"></div><div class="bar"></div><div class="heroes"></div>`;
     }, clueUp, openGift];
   },
@@ -381,6 +381,18 @@ const PH = {
 PH.open = PH.answer = PH.reveal = PH.clue;
 const castX = (p, x) => body(p, { wave: !!(x && x.on) });
 const logo = () => { const w = S.title.split(' '); return w.length > 1 ? `${esc(w.slice(0, -1).join(' '))}<b>${esc(w[w.length - 1])}</b>` : `<b>${esc(S.title)}</b>`; };
+function fitClue(hasMedia) {
+  const card = $('.clue'), q = card && card.querySelector('.q');
+  if (!card || !q) return;
+  const txt = q.textContent || '';
+  if ([...txt].length < 14 && !/[a-z]/i.test(txt)) return;
+  let sz = hasMedia ? 76 : (card.querySelector('.a') ? 104 : 126);
+  q.style.fontSize = sz + 'px';
+  while (sz > 58 && card.scrollHeight > card.clientHeight + 2) {
+    sz -= 3;
+    q.style.fontSize = sz + 'px';
+  }
+}
 function clueUp(fresh) {
   const c = S.clue, st = $('.stat'), was = clueUp.p; const tag = S.phase + S.seq; setBar(); if (tag === was && !fresh) return; clueUp.p = tag;
   st.className = 'stat' + (S.phase === 'open' ? ' go' : ''); const H = $('.heroes');
@@ -410,6 +422,7 @@ function clueUp(fresh) {
     } else if (L.kind === 'wrong' && lp) { Snd.fx('wrong'); st.textContent = `${lp.name} loses ${money(L.v)}`; sadFly(lp, L.v); }
     else { Snd.fx('none'); st.textContent = 'Nobody got that one'; }
   } else $('.ans').innerHTML = '';
+  fitClue(!!(c.img || c.audio));
 }
 function sadFly(p, v) { const d = document.createElement('div'); d.className = 'hero'; d.innerHTML = body(whoIs(S, p), { mood: 'sad' }) + `<h2 style="position:absolute;bottom:26px;left:-60px;right:-60px;text-align:center;font-size:100px;color:#ff8d8d;text-shadow:0 6px 0 #0008">${money(-v)}</h2>`; over.append(d); d.animate([{ translate: '0' }, { translate: '0', offset: .55 }, { translate: '0 800px' }], { duration: 1700, easing: 'ease-in' }).onfinish = () => d.remove(); }
 function openGift() {
@@ -422,7 +435,7 @@ function openGift() {
 }
 const checks = set => [...new Set(S.players.map(p => p.unit))].map(u => `<span class="${set.includes(u) ? 'y' : ''}" style="${set.includes(u) && S.mode === 'teams' ? 'background:' + teamColor(u) : ''}">${esc(uname(u))}${set.includes(u) ? ' ✓' : ''}</span>`).join('');
 PH['final-cat'] = () => ['fcat', () => `<div class="big"><p>Final Jeopardy · Category:</p><h1>${esc(S.final.cat)}</h1><p>${S.mode === 'teams' ? 'Huddle up as a team! Pick your wager together and lock it in on one phone.' : 'Lock in your wager on your phone'}</p><div class="chk"></div></div>`, () => $('.chk').innerHTML = checks(S.final.inW), () => { Snd.fx('drum'); $('.big h1').animate([{ scale: 0 }, { scale: 1 }], { duration: 500, delay: 1300, fill: 'backwards', easing: 'cubic-bezier(.2,1.6,.5,1)' }); }];
-PH['final-clue'] = () => ['fclue', () => `<div class="clue" style="--g:#d62849;--gd:#881337"><div class="t"><span>${esc(S.final.cat)}</span><span class="val-pill">Final Jeopardy</span></div><div class="q" style="font-size:74px">${esc(S.final.q)}</div></div><div class="stat">${S.mode === 'teams' ? 'Work together as a team — send one answer!' : 'Type your answer!'}</div><div class="big" style="inset:850px 0 0;padding:0"><div class="chk"></div></div>`, () => $('.chk').innerHTML = checks(S.final.inA), () => Snd.fx('slam')];
+PH['final-clue'] = () => ['fclue', () => `<div class="clue" style="--g:#d62849;--gd:#881337"><div class="t"><span>${esc(S.final.cat)}</span><span class="val-pill">Final Jeopardy</span></div><div class="q" style="font-size:120px">${esc(S.final.q)}</div></div><div class="stat">${S.mode === 'teams' ? 'Work together as a team — send one answer!' : 'Type your answer!'}</div><div class="big" style="inset:850px 0 0;padding:0"><div class="chk"></div></div>`, () => { $('.chk').innerHTML = checks(S.final.inA); fitClue(false); }, () => { fitClue(false); Snd.fx('slam'); }];
 PH['final-judge'] = () => { const f = S.final; if (f.step === 'done') return ['fdone', () => `<div class="big"><p>${esc(f.q)}</p><p style="color:var(--ice)">The answer was</p><h1 style="font-size:170px">${esc(f.a)}</h1></div>`, null, () => Snd.fx('right')];
   return ['fj' + f.unit + f.step, () => { const p = members(f.unit), ok = f.results[f.unit]; return `<div class="jd"><div style="display:flex">${p.slice(0, 6).map(x => `<div style="flex:1;margin:0 -${p.length > 3 ? 34 : 20}px">${body(whoIs(S, x), { mood: f.step === 'scored' ? ok ? 'cheer' : 'sad' : '' })}</div>`).join('')}</div><div><h2>${esc(uname(f.unit))}</h2><div class="an ${f.step === 'scored' ? ok ? 'ok' : 'no' : ''}">${f.step === 'name' ? '…' : esc(f.answer || '(left it blank)')}</div>${f.step === 'scored' ? `<p>${ok ? 'Wins' : 'Loses'} ${money(f.wager)}</p>` : '<p>&nbsp;</p>'}<div class="sc">${money(S.scores[f.unit])}</div></div></div>`; }, null, () => { if (f.step === 'name') Snd.fx('drum'); if (f.step === 'answer') { Snd.fx('pop'); $('.an').animate([{ rotate: 'x 90deg' }, { rotate: 'x 0deg' }], 300); } if (f.step === 'scored') { Snd.fx(f.results[f.unit] ? 'right' : 'wrong'); if (f.results[f.unit]) confetti(160); } }]; };
 PH.winner = () => ['win', () => {
